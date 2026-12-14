@@ -17,10 +17,19 @@ assets/img/og-image.png  Link-preview image (1200 × 630)
 favicon.*, apple-touch-icon.png
 robots.txt, sitemap.xml, .nojekyll
 scripts/serve.py         Local preview server
+night-before-christmas/  App page for Night Before Christmas Pop-Up (standalone design)
+  index.html             Served at /night-before-christmas/  (App Store support + marketing URL)
+  privacy.html           Served at /night-before-christmas/privacy  (App Store privacy policy URL)
+  images/                App icon (512 px) and screenshots (1600 px wide)
 ```
 
 All internal links and asset paths are relative, so the site works both at the custom domain and at the
-`rbauer.github.io/StudioBWebsite/` preview address.
+`rbauer.github.io/StudioBWebsite/` preview address. The exception is `night-before-christmas/`, whose footer
+links are root-absolute (`/`, `/privacy-policy`, `/terms-of-service`) by design. They resolve on the custom domain,
+which is the only address App Store Connect uses.
+
+**Don't move or rename `night-before-christmas/` or its `privacy.html`.** Both URLs are entered in App Store
+Connect, and App Review checks them. Change them there first if they ever have to change.
 
 ## Preview locally
 
@@ -78,3 +87,7 @@ If you ever switch the primary host to `www`, update the absolute URLs in the pa
 The policy describes what this site actually does: no cookies, no analytics, hosting on GitHub Pages, fonts from
 Google Fonts. If any of that changes — analytics, a contact form, embeds, self-hosted fonts — update
 Sections 1 and 3 of `privacy-policy.html` and its effective date.
+
+Each app has its own policy. `night-before-christmas/privacy.html` states that the app collects nothing, stores
+nothing and never goes online. If a future version changes any of that, update the page and its effective
+date **before** that version is released, and keep the App Store privacy label in step.
