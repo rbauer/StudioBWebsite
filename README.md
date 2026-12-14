@@ -20,7 +20,7 @@ scripts/serve.py         Local preview server
 night-before-christmas/  App page for Night Before Christmas Pop-Up (standalone design)
   index.html             Served at /night-before-christmas/  (App Store support + marketing URL)
   privacy.html           Served at /night-before-christmas/privacy  (App Store privacy policy URL)
-  images/                App icon (512 px) and screenshots (1600 px wide)
+  images/                App icon (512 px), screenshots (1600 px wide), Apple's App Store badge (unaltered SVG)
 ```
 
 All internal links and asset paths are relative, so the site works both at the custom domain and at the
