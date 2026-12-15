@@ -21,15 +21,20 @@ night-before-christmas/  App page for Night Before Christmas Pop-Up (standalone 
   index.html             Served at /night-before-christmas/  (App Store support + marketing URL)
   privacy.html           Served at /night-before-christmas/privacy  (App Store privacy policy URL)
   images/                App icon (512 px), screenshots (1600 px wide), Apple's App Store badge (unaltered SVG)
+a-christmas-carol/       App page for A Christmas Carol Pop-Up (standalone design)
+  index.html             Served at /a-christmas-carol/  (App Store support + marketing URL)
+  privacy.html           Served at /a-christmas-carol/privacy  (App Store privacy policy URL)
+  images/                App icon (512 px), screenshots (1600 px wide)
 ```
 
 All internal links and asset paths are relative, so the site works both at the custom domain and at the
-`rbauer.github.io/StudioBWebsite/` preview address. The exception is `night-before-christmas/`, whose footer
-links are root-absolute (`/`, `/privacy-policy`, `/terms-of-service`) by design. They resolve on the custom domain,
-which is the only address App Store Connect uses.
+`rbauer.github.io/StudioBWebsite/` preview address. The exceptions are the app folders (`night-before-christmas/`,
+`a-christmas-carol/`), whose footer links are root-absolute (`/`, `/privacy-policy`, `/terms-of-service`) by
+design. They resolve on the custom domain, which is the only address App Store Connect uses.
 
-**Don't move or rename `night-before-christmas/` or its `privacy.html`.** Both URLs are entered in App Store
-Connect, and App Review checks them. Change them there first if they ever have to change.
+**Don't move or rename an app folder (`night-before-christmas/`, `a-christmas-carol/`) or its `privacy.html`.**
+Each app's two URLs are entered in App Store Connect, and App Review checks them. Change them there first if
+they ever have to change.
 
 ## Preview locally
 
@@ -88,6 +93,7 @@ The policy describes what this site actually does: no cookies, no analytics, hos
 Google Fonts. If any of that changes — analytics, a contact form, embeds, self-hosted fonts — update
 Sections 1 and 3 of `privacy-policy.html` and its effective date.
 
-Each app has its own policy. `night-before-christmas/privacy.html` states that the app collects nothing, stores
-nothing and never goes online. If a future version changes any of that, update the page and its effective
-date **before** that version is released, and keep the App Store privacy label in step.
+Each app has its own policy. `night-before-christmas/privacy.html` and `a-christmas-carol/privacy.html` each state
+that the app collects nothing, stores nothing and never goes online. If a future version of either app changes any
+of that, update its page and its effective date **before** that version is released, and keep the App Store
+privacy label in step.
