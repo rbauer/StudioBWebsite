@@ -8,6 +8,7 @@
 <meta property="og:title" content="Night Before Christmas Pop-Up">
 <meta property="og:description" content="Twelve classic pages rise in paper as the poem is read aloud. For iPhone and iPad.">
 <meta property="og:image" content="https://studiob.llc/night-before-christmas/images/02-sugar-plums.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="apple-itunes-app" content="app-id=6846932717">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,600&family=Great+Vibes&display=swap">
@@ -23,7 +24,13 @@
   .store { display: inline-block; margin-top: 22px; border-radius: 9px; }
   .store img { display: block; height: 54px; width: auto; }
   .hero { margin: 36px 0 0; border-radius: 16px; overflow: hidden; box-shadow: 0 0 0 2px var(--line), 0 18px 48px rgba(0, 0, 0, 0.6); }
-  .hero img, .shots img { display: block; width: 100%; height: auto; }
+  .price { margin: 10px 0 0; color: var(--muted); font-size: 16px; }
+  .hero img, .hero video, .shots img { display: block; width: 100%; height: auto; }
+  .next { margin-top: 48px; padding: 20px 22px; border-radius: 14px; background: var(--bg2); box-shadow: 0 0 0 1px var(--line); }
+  .next h2 { margin-top: 0; }
+  .next p { margin: 0; }
+  .get { margin-top: 48px; text-align: center; }
+  .get .store { margin-top: 0; }
   h2 { margin: 48px 0 8px; font: italic 600 26px Fraunces, serif; color: var(--gold); }
   ul { padding-left: 1.2em; } li { margin: 4px 0; }
   .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 14px; margin-top: 16px; }
@@ -41,9 +48,10 @@
     <p class="sub">The classic poem as a narrated, three-dimensional paper pop-up book.</p>
     <!-- Apple's official badge, unaltered, from toolbox.marketingtools.apple.com. Size it by height only. -->
     <a class="store" href="https://apps.apple.com/us/app/night-before-christmas-pop-up/id6846932717"><img src="images/app-store-badge.svg" alt="Download on the App Store" width="162" height="54"></a>
+    <p class="price">$2.99, one time. No ads, no in-app purchases.</p>
   </header>
 
-  <div class="hero"><img src="images/02-sugar-plums.jpg" alt="The open pop-up book: two children asleep in bed while sugar-plums dance above them, the verse printed on a card in front." width="1600" height="736"></div>
+  <div class="hero"><video src="trailer.mp4" poster="images/trailer-poster.jpg" width="1280" height="720" autoplay muted loop playsinline controls preload="metadata" aria-label="Trailer: the red cover opens and paper scenes from the poem stand up, page after page."></video></div>
 
   <h2>A new Christmas Eve tradition</h2>
   <p>A comet writes the title in gold across a red cloth cover, and the book opens. Every page turn raises a new scene of die-cut card, folded and layered like a real pop-up book, lit by candlelight on a wooden desk. The pictures come from the McLoughlin Brothers' Victorian edition of the poem, restored and rebuilt in paper.</p>
@@ -54,12 +62,23 @@
     <li>No ads, no in-app purchases, no accounts. Works completely offline.</li>
     <li>For iPhone and iPad, in landscape.</li>
   </ul>
+  <p><strong>Giving it to someone?</strong> On the App Store page, tap the share button and choose Gift App to send it by email, with a message, on the day you pick.</p>
 
   <div class="shots">
+    <img src="images/02-sugar-plums.jpg" alt="The open pop-up book: two children asleep in bed while sugar-plums dance above them, the verse printed on a card in front." loading="lazy" width="1600" height="736">
     <img src="images/01-cover.jpg" alt="The red cloth cover with the title in gold script." loading="lazy" width="1600" height="736">
     <img src="images/03-eight-reindeer.jpg" alt="Santa's miniature sleigh and eight tiny reindeer in a snowy village." loading="lazy" width="1600" height="736">
     <img src="images/05-down-the-chimney.jpg" alt="Santa stepping out of the fireplace with his sack of toys." loading="lazy" width="1600" height="736">
     <img src="images/07-across-the-moon.jpg" alt="The sleigh flying across the moon above a snowy town." loading="lazy" width="1600" height="736">
+  </div>
+
+  <div class="get">
+    <a class="store" href="https://apps.apple.com/us/app/night-before-christmas-pop-up/id6846932717"><img src="images/app-store-badge.svg" alt="Download on the App Store" width="162" height="54"></a>
+  </div>
+
+  <div class="next">
+    <h2>Coming next: A Christmas Carol</h2>
+    <p>Dickens' ghost story is the next pop-up book on the desk. <a href="/a-christmas-carol/">See A Christmas Carol Pop-Up</a>.</p>
   </div>
 
   <h2 id="support">Support</h2>
