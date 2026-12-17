@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Picstead · Studio B</title>
+<meta name="description" content="Picstead backs up the original photos and videos on your iPhone to a shared folder on your own Windows PC, Mac or NAS, over your Wi-Fi. No cloud, no account, no subscription.">
+<meta property="og:title" content="Picstead">
+<meta property="og:description" content="Your photos. Your computer. No cloud required. Private photo backup for iPhone, to your own PC, Mac or NAS.">
+<meta property="og:image" content="https://studiob.llc/picstead/images/icon.png">
+<!-- When the app is live, add: <meta name="apple-itunes-app" content="app-id=XXXXXXXXXX"> -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
+<style>
+  :root { --bg: #05101c; --deep: #0A2C4A; --glow: #2F9FE0; --ink: #0E4C7E; --text: #eef5fb; --muted: #a9bfd3; --line: rgba(47, 159, 224, 0.28); }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: radial-gradient(120% 60% at 50% 0%, #0f3a60, var(--bg) 62%) fixed, var(--bg); color: var(--text); font: 17px/1.6 "Plus Jakarta Sans", system-ui, sans-serif; }
+  main { max-width: 1040px; margin: 0 auto; padding: 48px 16px 64px; }
+  header { text-align: center; }
+  header img.icon { width: 112px; height: 112px; border-radius: 25px; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55); }
+  h1 { margin: 18px 0 0; font: 800 clamp(44px, 8vw, 72px)/1.05 "Plus Jakarta Sans", sans-serif; letter-spacing: -0.02em; }
+  .sub { margin: 10px auto 0; max-width: 30ch; font-size: 21px; color: var(--muted); }
+  .cta { display: inline-block; margin-top: 22px; padding: 12px 26px; border-radius: 999px; background: var(--glow); color: #04121f; text-decoration: none; font-weight: 700; }
+  .cta[aria-disabled="true"] { opacity: 0.85; cursor: default; }
+  h2 { margin: 52px 0 8px; font: 700 26px/1.25 "Plus Jakarta Sans", sans-serif; }
+  h3 { margin: 24px 0 4px; font-size: 18px; }
+  ul, ol { padding-left: 1.3em; } li { margin: 5px 0; }
+  .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 16px; margin-top: 36px; }
+  .shots img { display: block; width: 100%; height: auto; border-radius: 22px; box-shadow: 0 0 0 1px var(--line), 0 14px 36px rgba(0, 0, 0, 0.5); }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 8px 32px; }
+  .note { color: var(--muted); }
+  .card { border: 1px solid var(--line); border-radius: 14px; padding: 4px 20px 12px; background: rgba(47, 159, 224, 0.06); }
+  dl { margin: 0; } dt { font-weight: 700; margin-top: 18px; } dd { margin: 4px 0 0; color: var(--muted); }
+  a { color: var(--glow); }
+  code { font-size: 0.92em; overflow-wrap: anywhere; }
+  footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img class="icon" src="images/icon.png" alt="">
+    <h1>Picstead</h1>
+    <p class="sub">Your photos. Your computer. No cloud required.</p>
+    <!-- Replace with the App Store link and Apple's "Download on the App Store" badge once the app is live. -->
+    <a class="cta" aria-disabled="true">Coming soon to the App Store</a>
+  </header>
+
+  <div class="shots">
+    <img src="images/01-home-safe.png" alt="Picstead's home screen: Protected. Everything is backed up, 9,594 items." width="599" height="1304">
+    <img src="images/02-home-backing-up.png" alt="A backup in progress: 4 of 6, 1.28 GB copied, 35 items waiting." loading="lazy" width="599" height="1304">
+    <img src="images/05-backup-browser.png" alt="The Backup Browser, showing a year of photos on the computer, month by month." loading="lazy" width="599" height="1304">
+  </div>
+
+  <h2>Private photo backup, at home</h2>
+  <p>Picstead copies the original photos and videos from your iPhone to a shared folder on your own Windows PC, Mac or NAS, over your Wi-Fi and nowhere else. There's no account to create, no subscription, and nothing to install on the computer.</p>
+  <div class="cols">
+    <div>
+      <h3>Finds your computer for you</h3>
+      <p class="note">Tap Search My Network and your computer appears by name. Sign in with the account you already use on it, pick a shared folder, and Picstead checks it can save a file before you start. If your router gives the computer a new address later, Picstead finds it again on its own.</p>
+      <h3>Verified, not just copied</h3>
+      <ul class="note">
+        <li>Full-resolution originals, including HEIC, RAW, Live Photos and 4K video.</li>
+        <li>Every file is checked on the computer before it counts as backed up.</li>
+        <li>Edit a photo later and the new version is copied beside the earlier ones. Nothing on your computer is overwritten.</li>
+        <li>Your whole library, free, however large. Or choose what to back up.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Keeps going, and retries only what failed</h3>
+      <ul class="note">
+        <li>Tap Back Up Now and switch apps: the backup keeps going in the background.</li>
+        <li>Interrupted? It picks up where it stopped, even in the middle of a large video.</li>
+        <li>Originals stored in iCloud? It tells you how many and can download them first.</li>
+        <li>If something goes wrong, Diagnostics names the likely cause and the fix.</li>
+        <li>Shortcuts actions: Back Up Now and Get Backup Status.</li>
+      </ul>
+      <h3>Private by design</h3>
+      <ul class="note">
+        <li>Photos travel only from your phone to your computer, over your own network.</li>
+        <li>No analytics, no tracking, no Studio B server. See the <a href="privacy">privacy policy</a>.</li>
+        <li>Your computer's password stays in the iPhone Keychain.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Picstead Pro: an optional one-time purchase</h3>
+    <p class="note">Everything above stays free. Pro adds a <strong>Backup Browser</strong> to see your backup from your phone, a <strong>second backup location</strong> on another computer, NAS or drive, and <strong>Free Up Space</strong>, which removes photos from your iPhone only after each one has been compared with the copy on your computer. iOS asks you to confirm, and Recently Deleted keeps them for 30 days. No subscription.</p>
+  </div>
+
+  <h2 id="setup">Setting up your computer</h2>
+  <p>You need a Windows PC, Mac or NAS on the same Wi-Fi, with a shared folder. The app walks you through this too, and it takes about two minutes. Prefer not to share a folder? You can back up to a folder in the Files app instead, such as an external drive, while the app is open.</p>
+  <div class="cols">
+    <div>
+      <h3>Windows 11</h3>
+      <ol class="note">
+        <li>Settings → Network &amp; internet → Advanced network settings → Advanced sharing settings → <strong>Private networks</strong> → turn on Network discovery and File and printer sharing. Then set your Wi-Fi or Ethernet network to Private.</li>
+        <li>Make a folder for the backups, for example <code>D:\PhoneBackup</code> on an external drive.</li>
+        <li>Right-click the folder → Properties → Sharing → Advanced Sharing, tick “Share this folder” and note the share name.</li>
+        <li>Click Permissions, add your Windows account and allow Full Control. On the Security tab, check the same account has Modify.</li>
+        <li>In Picstead, tap Search My Network, choose your PC, sign in with your Windows account and pick the folder.</li>
+      </ol>
+    </div>
+    <div>
+      <h3>macOS</h3>
+      <ol class="note">
+        <li>Make a folder for the backups, on an external drive if you have one.</li>
+        <li>System Settings → General → Sharing → switch on File Sharing, then click the ⓘ button beside it.</li>
+        <li>Under Shared Folders click +, choose your folder, and give your account Read &amp; Write.</li>
+        <li>Click Options…, tick “Share files and folders using SMB”, tick your user account and enter your login password.</li>
+        <li>In Picstead, tap Search My Network, choose your Mac, sign in with your Mac account name and login password, and pick the folder.</li>
+      </ol>
+    </div>
+  </div>
+
+  <h2 id="support">Support</h2>
+  <dl>
+    <dt>Picstead can't find my PC, or it worked before and stopped.</dt>
+    <dd>Windows turns file sharing off whenever it decides a network is Public, and it can re-classify a network on its own after a router restart or an update. Settings → Network &amp; internet → your Wi-Fi or Ethernet → set the network profile to Private. If that makes the PC disappear instead, sharing is only on for Public networks: turn it on under Private networks, as in step 1 above.</dd>
+    <dt>Search still can't find my computer.</dt>
+    <dd>On the Find screen, tap Enter address and type the computer's IP address. On Windows, run <code>ipconfig</code> in Command Prompt and use the IPv4 Address. On a Mac, it's under System Settings → Network → your connection. It looks like 192.168.1.50.</dd>
+    <dt>My password is rejected.</dt>
+    <dd>On Windows with a Microsoft account, use the account's full email address and its password, not your PIN. With a local account, use just the account name. On a Mac, check that your account is ticked under File Sharing → Options… → “Share files and folders using SMB”. macOS only accepts the password over the network once that box is ticked.</dd>
+    <dt>It connects, but can't save to the folder.</dt>
+    <dd>On Windows, both the share permissions (Advanced Sharing → Permissions) and the Security tab must let your account write. Granting only one is the usual cause.</dd>
+    <dt>When do automatic backups happen?</dt>
+    <dd>iOS decides when apps may run in the background. Picstead backs up new photos when iOS allows it and your computer is awake and reachable, usually overnight while your iPhone is charging. It isn't instant. Open the app and tap Back Up Now to run it straight away. Keep the computer from sleeping while it's plugged in.</dd>
+    <dt>Can it back up when I get home?</dt>
+    <dd>Yes. In the Shortcuts app → Automation, run Picstead's Back Up Now action when your iPhone joins your home Wi-Fi.</dd>
+    <dt>Does Picstead change my photo library?</dt>
+    <dd>It only reads your originals so it can copy them. The one exception is Free Up Space in Picstead Pro, which removes only the items you choose, after checking each against your computer, and iOS asks you to confirm first.</dd>
+    <dt>How do I restore Picstead Pro on a new iPhone?</dt>
+    <dd>Open Settings in Picstead and tap Restore Purchase. Pro is shared with your Family Sharing group.</dd>
+    <dt>Which devices does it run on?</dt>
+    <dd>iPhone and iPad with iOS 26 or later.</dd>
+    <dt>Something else?</dt>
+    <dd>In the app, Settings → Diagnostics can create a problem report with passwords, account names and file paths removed, which you can choose to email to us. Or write to <a href="mailto:contact@studiob.llc?subject=Picstead">contact@studiob.llc</a> and we'll get back to you, usually within two business days.</dd>
+  </dl>
+
+  <h2 id="open-source">Open source</h2>
+  <p class="note">Picstead connects to your computer with <a href="https://github.com/amosavian/AMSMB2/tree/4.0.3">AMSMB2 4.0.3</a> and the <a href="https://github.com/sahlberg/libsmb2/tree/aff9fa6ba9f41cfd3c15d184554601ec3f6d8d03">libsmb2</a> library inside it, both used unmodified under the GNU Lesser General Public License v2.1. Their full licences and copyright notices are in the app under Settings → About → Licenses.</p>
+
+  <footer>
+    <span>© 2026 Studio B LLC</span>
+    <span><a href="privacy">Privacy policy</a> · <a href="/terms-of-service">Terms</a> · <a href="/">Studio B</a></span>
+  </footer>
+</main>
+</body>
+</html>

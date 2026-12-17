@@ -26,14 +26,18 @@ a-christmas-carol/       App page for A Christmas Carol Pop-Up (standalone desig
   index.html             Served at /a-christmas-carol/  (App Store support + marketing URL)
   privacy.html           Served at /a-christmas-carol/privacy  (App Store privacy policy URL)
   images/                App icon (512 px), screenshots (1600 px wide)
+picstead/                App page for Picstead, iPhone photo backup to your own computer (standalone design)
+  index.html             Served at /picstead/  (App Store support + marketing URL; setup guide, FAQ, open-source notice)
+  privacy.html           Served at /picstead/privacy  (App Store privacy policy URL)
+  images/                App icon (512 px), iPhone screenshots (600 px wide)
 ```
 
 All internal links and asset paths are relative, so the site works both at the custom domain and at the
 `rbauer.github.io/StudioBWebsite/` preview address. The exceptions are the app folders (`night-before-christmas/`,
-`a-christmas-carol/`), whose footer links are root-absolute (`/`, `/privacy-policy`, `/terms-of-service`) by
+`a-christmas-carol/`, `picstead/`), whose footer links are root-absolute (`/`, `/privacy-policy`, `/terms-of-service`) by
 design. They resolve on the custom domain, which is the only address App Store Connect uses.
 
-**Don't move or rename an app folder (`night-before-christmas/`, `a-christmas-carol/`) or its `privacy.html`.**
+**Don't move or rename an app folder (`night-before-christmas/`, `a-christmas-carol/`, `picstead/`) or its `privacy.html`.**
 Each app's two URLs are entered in App Store Connect, and App Review checks them. Change them there first if
 they ever have to change.
 
@@ -98,3 +102,9 @@ Each app has its own policy. `night-before-christmas/privacy.html` and `a-christ
 that the app collects nothing, stores nothing and never goes online. If a future version of either app changes any
 of that, update its page and its effective date **before** that version is released, and keep the App Store
 privacy label in step.
+
+`picstead/privacy.html` is different: Picstead reads the photo library, keeps backup settings and the computer's
+password (Keychain) on the device, writes a small marker file into each backup folder, and can download originals
+from iCloud through iOS. It collects nothing and has no server; photos go only to the user's own computer, NAS or
+Files folder. Problem reports and family-setup links leave the device only when the user shares them. Picstead Pro is
+an Apple in-app purchase. Recheck the page against the app before each release that touches any of this.
