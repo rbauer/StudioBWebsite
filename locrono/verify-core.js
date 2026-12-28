@@ -291,7 +291,72 @@
     });
   }
 
+  // ---- one file: a photo with its seal attached ---------------------------------------------
+
+  var START_MARKER = encoder.encode('\nLOCRONO-SEAL-1\n');
+  var END_MARKER = encoder.encode('\nLOCRONO-END--1\n');
+
+  function matchesAt(bytes, offset, marker) {
+    if (offset < 0 || offset + marker.length > bytes.length) return false;
+    for (var i = 0; i < marker.length; i++) if (bytes[offset + i] !== marker[i]) return false;
+    return true;
+  }
+
+  function readLength(view, offset, byteCount) {
+    // Lengths are big-endian. Eight-byte ones never exceed what a browser can hold in memory,
+    // so a non-zero high half means the file is not what it claims to be.
+    if (byteCount === 4) return view.getUint32(offset);
+    if (view.getUint32(offset) !== 0) throw new Error('length out of range');
+    return view.getUint32(offset + 4);
+  }
+
+  /**
+   * Reads a "verifiable photo": an ordinary image file with a Locrono attachment after its end.
+   *
+   *   image | start marker | u32 manifest length | manifest JSON
+   *         | u64 original length | original bytes | u64 attachment length | end marker
+   *
+   * Read from the END, so image data that happens to contain the marker cannot confuse it.
+   * An original length of 0 means the image itself is the sealed original.
+   *
+   * @returns null when the file carries no attachment, otherwise
+   *          { manifest, original: Uint8Array, originalIsEmbedded, carrier: Uint8Array }
+   */
+  function readVerifiablePhoto(bytes) {
+    var tail = 8 + END_MARKER.length;
+    if (bytes.length < tail + START_MARKER.length + 12) return null;
+    if (!matchesAt(bytes, bytes.length - END_MARKER.length, END_MARKER)) return null;
+
+    var view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    var lengthAt = bytes.length - tail;
+    var attachmentLength = readLength(view, lengthAt, 8);
+    var start = bytes.length - attachmentLength;
+    if (attachmentLength <= 0 || !matchesAt(bytes, start, START_MARKER)) {
+      throw new Error('The seal attached to this photo is damaged.');
+    }
+
+    var cursor = start + START_MARKER.length;
+    var manifestLength = readLength(view, cursor, 4); cursor += 4;
+    if (cursor + manifestLength + 8 > lengthAt) throw new Error('The seal attached to this photo is damaged.');
+    var manifest;
+    try { manifest = JSON.parse(new TextDecoder().decode(bytes.subarray(cursor, cursor + manifestLength))); }
+    catch (e) { throw new Error('The seal attached to this photo is damaged.'); }
+    cursor += manifestLength;
+
+    var originalLength = readLength(view, cursor, 8); cursor += 8;
+    if (cursor + originalLength !== lengthAt) throw new Error('The seal attached to this photo is damaged.');
+
+    var carrier = bytes.subarray(0, start);
+    return {
+      manifest: manifest,
+      carrier: carrier,
+      originalIsEmbedded: originalLength > 0,
+      original: originalLength > 0 ? bytes.subarray(cursor, cursor + originalLength) : carrier
+    };
+  }
+
   var api = {
+    readVerifiablePhoto: readVerifiablePhoto,
     canonicalBytes: canonicalBytes,
     derToRawSignature: derToRawSignature,
     hexToBytes: hexToBytes,

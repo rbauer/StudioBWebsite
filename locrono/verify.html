@@ -67,6 +67,9 @@
   .checks li:last-child { border-bottom: 0; }
   .mark { flex: 0 0 22px; font-weight: 700; }
   .mark.ok { color: var(--ok); } .mark.warn { color: var(--warn); } .mark.bad { color: var(--bad); } .mark.na { color: var(--dim); }
+  .sealed-original { padding: 14px 18px 16px; border-top: 1px solid var(--line); }
+  .sealed-original img { display: block; max-width: 100%; max-height: 420px; border-radius: 10px; margin-top: 10px; }
+  .sealed-original p { margin: 0; font-size: 15px; }
   .checks small { display: block; color: var(--mut); font-size: 14.5px; }
   dl.facts { margin: 0; padding: 14px 18px 16px; border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(110px, auto) 1fr; gap: 6px 16px; font-size: 15px; }
   dl.facts dt { color: var(--dim); } dl.facts dd { margin: 0; overflow-wrap: anywhere; }
@@ -87,9 +90,9 @@
   <noscript><div class="banner bad"><h3>This page needs JavaScript</h3><p>The checks run in your browser, so they cannot run with scripts turned off.</p></div></noscript>
 
   <label class="drop" id="drop">
-    <strong>Add the files you were sent</strong>
-    <span>The verification file (ends in <span class="mono">-seal.json</span>) and the original photo. Drop them here, or tap to choose.</span>
-    <input type="file" id="picker" multiple aria-label="Add the verification file and the original photo">
+    <strong>Add the photo you were sent</strong>
+    <span>A Locrono <em>verifiable photo</em> is all you need. Drop it here, or tap to choose. If you were sent an original photo and a separate verification file (ends in <span class="mono">-seal.json</span>), add both.</span>
+    <input type="file" id="picker" multiple aria-label="Add the photo you were sent">
   </label>
 
   <div class="code-row">
@@ -106,11 +109,11 @@
   <p>A valid seal shows that the time, position, heading and other readings recorded for a photo have not changed since the phone signed them, and — when you add the original photo — that the picture itself is byte-for-byte the one that was sealed.</p>
   <p>It is <strong style="color:var(--text)">tamper-evident, not tamper-proof</strong>. It does not show that the phone's GPS reading was accurate or genuine: a phone that was fed a false location signs that false location just the same. Treat the seal as proof that a record is unaltered, alongside whatever else you know about who took it and where.</p>
 
-  <h2>How to get the files</h2>
+  <h2>If your photo cannot be checked</h2>
   <ol class="steps">
-    <li>Ask the person who took the photo to open it in Locrono, tap Share, and send both <em>Original photo</em> and <em>Verification manifest</em>.</li>
-    <li>Add both files above. A stamped copy of the photo is a convenience for reading; it is a different file from the original and is not what the seal covers.</li>
-    <li>If the stamped photo carries a verification code, type it in to confirm the files you were sent belong to that photo.</li>
+    <li>The seal travels inside the file. Apps that re-compress pictures — most messaging apps, social networks, and screenshots — remove it. Ask for the photo again as a <em>file</em>: AirDrop, an email attachment at actual size, or a shared-folder link.</li>
+    <li>The sender opens the photo in Locrono, taps Share, and sends the <em>Verifiable photo</em>.</li>
+    <li>A verifiable photo shows the readings stamped on the picture, but the stamp itself is not what is sealed. This page shows you the sealed original and its readings, so you can compare them with what you see on the stamp. If the stamp carries a seal code, it should match the one shown here.</li>
   </ol>
 
   <h2>Check it without this page</h2>
@@ -126,7 +129,7 @@
 (function () {
   'use strict';
   var V = window.LocronoVerify;
-  var state = { manifest: null, manifestName: null, photos: [] };
+  var state = { manifest: null, manifestName: null, photos: [], embedded: null };
   var el = function (id) { return document.getElementById(id); };
   var drop = el('drop'), picker = el('picker'), codeInput = el('code'), results = el('results');
 
@@ -165,11 +168,30 @@
             }
           } catch (e) { /* fall through: treated as an unrecognised file */ }
         }
+        // A verifiable photo carries its own seal, and usually the sealed original too.
+        var inside = V.readVerifiablePhoto(bytes);
+        if (inside) {
+          releaseEmbedded();
+          var path = String(((inside.manifest.records || [])[0] || {}).image && inside.manifest.records[0].image.relativePath || '');
+          var isHEIC = /\.hei[cf]$/i.test(path);
+          state.manifest = inside.manifest; state.manifestName = file.name + ' (seal inside)';
+          state.photos = [{ name: inside.originalIsEmbedded ? 'the original inside ' + file.name : file.name, bytes: inside.original }];
+          state.embedded = {
+            isEmbedded: inside.originalIsEmbedded,
+            url: URL.createObjectURL(new Blob([inside.original], { type: isHEIC ? 'image/heic' : 'image/jpeg' }))
+          };
+          return;
+        }
         state.photos = state.photos.filter(function (p) { return p.name !== file.name; });
         state.photos.push({ name: file.name, bytes: bytes });
       });
     });
     Promise.all(pending).then(run, function (e) { showError(e.message); });
+  }
+
+  function releaseEmbedded() {
+    if (state.embedded) URL.revokeObjectURL(state.embedded.url);
+    state.embedded = null;
   }
 
   function showError(message) {
@@ -195,8 +217,8 @@
     listFiles();
     if (!state.manifest) {
       results.replaceChildren(state.photos.length
-        ? banner('warn', 'Add the verification file too',
-            'A photo cannot be checked by itself. The seal lives in the verification file, which ends in -seal.json.')
+        ? banner('warn', 'This photo has no seal inside it',
+            'It may be a copy that an app re-compressed, a screenshot, or a plain stamped photo. Ask the sender for the verifiable photo as a file — or, if you were also sent a file ending in -seal.json, add that too.')
         : document.createTextNode(''));
       return;
     }
@@ -308,6 +330,24 @@
       fact(dl, 'Position in chain', '#' + r.sequenceNumber);
       fact(dl, 'Photo SHA-256', r.imageDigest);
       card.appendChild(dl);
+
+      if (state.embedded && r.file) {
+        // The stamped picture the visitor was sent is not sealed; this is. Showing it is what
+        // lets them notice a stamp that says something the seal does not.
+        var sealed = node('div', 'sealed-original');
+        sealed.appendChild(node('p', null, state.embedded.isEmbedded
+          ? 'This is the sealed original from inside the file. The stamp on the picture you were sent is not itself sealed — compare it with this photo and the readings above.'
+          : 'This file is the sealed original.'));
+        var img = document.createElement('img');
+        img.alt = 'The sealed original photo';
+        img.onerror = function () {
+          img.remove();
+          sealed.appendChild(node('p', null, 'Your browser cannot display this photo format (HEIC). It was still checked.'));
+        };
+        img.src = state.embedded.url;
+        sealed.appendChild(img);
+        card.appendChild(sealed);
+      }
       out.appendChild(card);
     });
 
@@ -327,7 +367,8 @@
   window.addEventListener('drop', function (e) { e.preventDefault(); });
   codeInput.addEventListener('input', function () { if (state.manifest) run(); });
   el('reset').addEventListener('click', function () {
-    state = { manifest: null, manifestName: null, photos: [] };
+    releaseEmbedded();
+    state = { manifest: null, manifestName: null, photos: [], embedded: null };
     results.replaceChildren(); listFiles();
   });
 })();
