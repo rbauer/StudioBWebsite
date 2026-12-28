@@ -30,6 +30,10 @@ picstead/                App page for Picstead, iPhone photo backup to your own 
   index.html             Served at /picstead/  (App Store support + marketing URL; setup guide, FAQ, open-source notice)
   privacy.html           Served at /picstead/privacy  (App Store privacy policy URL)
   images/                App icon (512 px), iPhone screenshots (600 px wide)
+
+locrono/                 Pages for Locrono - GPS Field Camera (standalone design; no app page yet)
+  verify.html            Served at /locrono/verify  (public seal verifier; this address is printed on stamped photos, so it must never move)
+  verify-core.js         The verification checks; runs in the visitor's browser, uploads nothing, loads nothing external
 ```
 
 All internal links and asset paths are relative, so the site works both at the custom domain and at the

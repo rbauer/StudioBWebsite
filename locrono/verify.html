@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verify a Locrono photo</title>
+<meta name="description" content="Check a Locrono field photo's seal yourself. Runs entirely in your browser: nothing is uploaded, and no account is needed.">
+<link rel="canonical" href="https://studiob.llc/locrono/verify">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0B1724">
+<style>
+  :root {
+    --bg: #0B1724; --raised: #131F2E; --line: #1E2B3A;
+    --text: #F2F5F7; --mut: #A9B4C0; --dim: #7C8896;
+    --ok: #0EBF6E; --okfill: #0D8264; --warn: #F5A623; --bad: #FF9184;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 17px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  main { max-width: 720px; margin: 0 auto; padding: 40px 20px 64px; }
+  h1 { font-size: 30px; line-height: 1.2; margin: 0 0 10px; letter-spacing: -0.01em; }
+  h2 { font-size: 20px; margin: 40px 0 10px; }
+  h3 { font-size: 17px; margin: 0; }
+  p { margin: 0 0 14px; color: var(--mut); }
+  a { color: var(--ok); }
+  .brand { font-weight: 700; letter-spacing: 0.12em; font-size: 13px; color: var(--ok); margin: 0 0 18px; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 14px; overflow-wrap: anywhere; }
+
+  .drop {
+    display: block; margin: 26px 0 12px; padding: 30px 20px; text-align: center; cursor: pointer;
+    border: 2px dashed var(--line); border-radius: 16px; background: var(--raised);
+  }
+  .drop.over { border-color: var(--ok); }
+  .drop strong { display: block; color: var(--text); font-size: 18px; margin-bottom: 4px; }
+  .drop span { color: var(--mut); font-size: 15px; }
+  .drop input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  .drop:focus-within { outline: 2px solid var(--ok); outline-offset: 3px; }
+
+  .code-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 14px 0 0; }
+  .code-row label { color: var(--mut); font-size: 15px; }
+  .code-row input {
+    flex: 1 1 200px; min-width: 0; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--line);
+    background: var(--raised); color: var(--text); font: inherit; letter-spacing: 0.06em; text-transform: uppercase;
+  }
+  .code-row input:focus { outline: 2px solid var(--ok); outline-offset: 1px; }
+
+  .files { list-style: none; padding: 0; margin: 14px 0 0; color: var(--mut); font-size: 15px; }
+  .files li { padding: 3px 0; overflow-wrap: anywhere; }
+  button.reset {
+    margin-top: 12px; padding: 9px 14px; border-radius: 10px; border: 1px solid var(--line);
+    background: transparent; color: var(--text); font: inherit; font-size: 15px; cursor: pointer;
+  }
+
+  .banner { border-radius: 14px; padding: 16px 18px; margin: 22px 0 0; border-left: 4px solid var(--line); background: var(--raised); }
+  .banner.ok { border-color: var(--ok); } .banner.warn { border-color: var(--warn); } .banner.bad { border-color: var(--bad); }
+  .banner p { margin: 4px 0 0; }
+
+  .card { border: 1px solid var(--line); border-radius: 16px; background: var(--raised); margin: 16px 0 0; overflow: hidden; }
+  .card header { padding: 16px 18px; border-bottom: 1px solid var(--line); }
+  .verdict { font-weight: 700; }
+  .verdict.ok { color: var(--ok); } .verdict.warn { color: var(--warn); } .verdict.bad { color: var(--bad); }
+  .checks { list-style: none; margin: 0; padding: 6px 18px; }
+  .checks li { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .checks li:last-child { border-bottom: 0; }
+  .mark { flex: 0 0 22px; font-weight: 700; }
+  .mark.ok { color: var(--ok); } .mark.warn { color: var(--warn); } .mark.bad { color: var(--bad); } .mark.na { color: var(--dim); }
+  .checks small { display: block; color: var(--mut); font-size: 14.5px; }
+  dl.facts { margin: 0; padding: 14px 18px 16px; border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(110px, auto) 1fr; gap: 6px 16px; font-size: 15px; }
+  dl.facts dt { color: var(--dim); } dl.facts dd { margin: 0; overflow-wrap: anywhere; }
+
+  ol.steps { color: var(--mut); padding-left: 22px; } ol.steps li { margin-bottom: 8px; }
+  footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--dim); font-size: 14px; }
+  footer a { color: var(--mut); margin-right: 14px; }
+  [hidden] { display: none !important; }
+  @media (max-width: 480px) { h1 { font-size: 25px; } dl.facts { grid-template-columns: 1fr; gap: 0 0; } dl.facts dd { margin-bottom: 8px; } }
+</style>
+</head>
+<body>
+<main>
+  <p class="brand">LOCRONO</p>
+  <h1>Verify a Locrono photo</h1>
+  <p>A photo taken with Locrono is sealed on the phone the moment it is captured. This page checks that seal. It runs entirely in your browser: <strong style="color:var(--text)">nothing you add here is uploaded</strong>, and you do not need an account or the app.</p>
+
+  <noscript><div class="banner bad"><h3>This page needs JavaScript</h3><p>The checks run in your browser, so they cannot run with scripts turned off.</p></div></noscript>
+
+  <label class="drop" id="drop">
+    <strong>Add the files you were sent</strong>
+    <span>The verification file (ends in <span class="mono">-seal.json</span>) and the original photo. Drop them here, or tap to choose.</span>
+    <input type="file" id="picker" multiple aria-label="Add the verification file and the original photo">
+  </label>
+
+  <div class="code-row">
+    <label for="code">Code printed on the photo (optional)</label>
+    <input id="code" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="3F2A 9C41 B7D0" maxlength="80">
+  </div>
+
+  <ul class="files" id="files" aria-live="polite"></ul>
+  <button class="reset" id="reset" type="button" hidden>Start over</button>
+
+  <section id="results" aria-live="polite"></section>
+
+  <h2>What a pass means, and what it does not</h2>
+  <p>A valid seal shows that the time, position, heading and other readings recorded for a photo have not changed since the phone signed them, and — when you add the original photo — that the picture itself is byte-for-byte the one that was sealed.</p>
+  <p>It is <strong style="color:var(--text)">tamper-evident, not tamper-proof</strong>. It does not show that the phone's GPS reading was accurate or genuine: a phone that was fed a false location signs that false location just the same. Treat the seal as proof that a record is unaltered, alongside whatever else you know about who took it and where.</p>
+
+  <h2>How to get the files</h2>
+  <ol class="steps">
+    <li>Ask the person who took the photo to open it in Locrono, tap Share, and send both <em>Original photo</em> and <em>Verification manifest</em>.</li>
+    <li>Add both files above. A stamped copy of the photo is a convenience for reading; it is a different file from the original and is not what the seal covers.</li>
+    <li>If the stamped photo carries a verification code, type it in to confirm the files you were sent belong to that photo.</li>
+  </ol>
+
+  <h2>Check it without this page</h2>
+  <p>You do not have to trust this page. Every verification file carries the exact steps to rebuild and check the signed bytes with standard tools — SHA-256 and ECDSA P-256 — under <span class="mono">algorithm.steps</span>. This page is one implementation of those steps; its source is <a href="verify-core.js">verify-core.js</a>.</p>
+
+  <footer>
+    <a href="/">Studio B LLC</a><a href="/privacy-policy">Privacy</a><a href="/terms-of-service">Terms</a>
+  </footer>
+</main>
+
+<script src="verify-core.js"></script>
+<script>
+(function () {
+  'use strict';
+  var V = window.LocronoVerify;
+  var state = { manifest: null, manifestName: null, photos: [] };
+  var el = function (id) { return document.getElementById(id); };
+  var drop = el('drop'), picker = el('picker'), codeInput = el('code'), results = el('results');
+
+  // The code can arrive in the link itself, after the # — the part of an address a browser
+  // never sends to a server.
+  var fromLink = decodeURIComponent((location.hash || '').replace(/^#/, ''));
+  if (V.normalizeCode(fromLink).length >= 8) codeInput.value = groupCode(V.normalizeCode(fromLink));
+
+  function groupCode(hex) { return hex.toUpperCase().replace(/(.{4})(?=.)/g, '$1 '); }
+
+  function node(tag, className, text) {
+    var n = document.createElement(tag);
+    if (className) n.className = className;
+    if (text !== undefined) n.textContent = text;   // textContent only: file contents are never markup
+    return n;
+  }
+
+  function readFile(file) {
+    return new Promise(function (resolve, reject) {
+      var reader = new FileReader();
+      reader.onload = function () { resolve(new Uint8Array(reader.result)); };
+      reader.onerror = function () { reject(new Error('could not read ' + file.name)); };
+      reader.readAsArrayBuffer(file);
+    });
+  }
+
+  function addFiles(list) {
+    var pending = Array.prototype.map.call(list, function (file) {
+      return readFile(file).then(function (bytes) {
+        if (/\.json$/i.test(file.name) || file.type === 'application/json') {
+          try {
+            var parsed = JSON.parse(new TextDecoder().decode(bytes));
+            if (parsed && Array.isArray(parsed.records)) {
+              state.manifest = parsed; state.manifestName = file.name;
+              return;
+            }
+          } catch (e) { /* fall through: treated as an unrecognised file */ }
+        }
+        state.photos = state.photos.filter(function (p) { return p.name !== file.name; });
+        state.photos.push({ name: file.name, bytes: bytes });
+      });
+    });
+    Promise.all(pending).then(run, function (e) { showError(e.message); });
+  }
+
+  function showError(message) {
+    results.replaceChildren(banner('bad', 'Something went wrong', message));
+  }
+
+  function banner(kind, title, text) {
+    var b = node('div', 'banner ' + kind);
+    b.appendChild(node('h3', null, title));
+    if (text) b.appendChild(node('p', null, text));
+    return b;
+  }
+
+  function listFiles() {
+    var list = el('files');
+    list.replaceChildren();
+    if (state.manifestName) list.appendChild(node('li', null, 'Verification file: ' + state.manifestName));
+    state.photos.forEach(function (p) { list.appendChild(node('li', null, 'Photo: ' + p.name)); });
+    el('reset').hidden = !state.manifestName && state.photos.length === 0;
+  }
+
+  function run() {
+    listFiles();
+    if (!state.manifest) {
+      results.replaceChildren(state.photos.length
+        ? banner('warn', 'Add the verification file too',
+            'A photo cannot be checked by itself. The seal lives in the verification file, which ends in -seal.json.')
+        : document.createTextNode(''));
+      return;
+    }
+    V.verifyManifest(state.manifest, state.photos, codeInput.value).then(render, function (e) { showError(e.message); });
+  }
+
+  function check(kind, title, detail) {
+    var li = node('li');
+    li.appendChild(node('span', 'mark ' + kind, { ok: '✓', bad: '✕', warn: '!', na: '–' }[kind]));
+    var body = node('div');
+    body.appendChild(node('div', null, title));
+    if (detail) body.appendChild(node('small', null, detail));
+    li.appendChild(body);
+    return li;
+  }
+
+  function fact(dl, label, value) {
+    if (value === null || value === undefined || value === '') return;
+    dl.appendChild(node('dt', null, label));
+    dl.appendChild(node('dd', null, value));
+  }
+
+  function when(ms) {
+    if (typeof ms !== 'number') return null;
+    var d = new Date(ms);
+    return d.toISOString().replace('T', ' ').replace(/\.\d+Z$/, ' UTC') + '  (' + d.toLocaleString() + ' your time)';
+  }
+
+  function render(outcome) {
+    var out = document.createDocumentFragment();
+    var allValid = outcome.records.every(function (r) { return r.sealValid; });
+    var anyPhoto = outcome.records.some(function (r) { return r.file; });
+    var broken = outcome.records.some(function (r) { return r.chainLink === 'broken'; });
+
+    if (!allValid) {
+      out.appendChild(banner('bad', 'The seal does not verify',
+        'At least one record has been changed since it was sealed, or the file is damaged. Do not rely on it.'));
+    } else if (!anyPhoto) {
+      out.appendChild(banner('warn', 'The record is intact — add the original photo to finish',
+        'The sealed readings are unaltered. Until the original photo is added, this page cannot say whether the picture you have is the one that was sealed.'));
+    } else {
+      out.appendChild(banner('ok', 'Verified',
+        'The sealed readings are unaltered, and the photo is byte-for-byte the one the phone sealed.'));
+    }
+
+    if (outcome.codeProvided && !outcome.codeMatchedAny) {
+      out.appendChild(banner('bad', 'The code does not match these files',
+        'The code you entered belongs to a different photo than the verification file describes.'));
+    }
+    if (broken) {
+      out.appendChild(banner('bad', 'The chain is broken',
+        'Records in this file do not follow one another the way they were sealed. A capture may have been removed or reordered.'));
+    }
+    outcome.unmatchedFiles.forEach(function (file) {
+      out.appendChild(banner('warn', file.name + ' is not a sealed original',
+        'It matches no record in the verification file. It may be the stamped copy, a screenshot, a re-saved or edited version — or a different photo.'));
+    });
+
+    outcome.records.forEach(function (r) {
+      var card = node('div', 'card');
+      var head = node('header');
+      var verdictKind = !r.sealValid ? 'bad' : (r.file ? 'ok' : 'warn');
+      head.appendChild(node('div', 'verdict ' + verdictKind,
+        !r.sealValid ? 'Not verified' : (r.file ? 'Verified' : 'Record intact, photo not checked')));
+      head.appendChild(node('div', 'mono', 'Seal ' + groupCode(r.statedDigest.slice(0, 12))));
+      card.appendChild(head);
+
+      var list = node('ul', 'checks');
+      if (r.error) list.appendChild(check('bad', 'This record could not be checked', r.error));
+      list.appendChild(check(r.digestMatches ? 'ok' : 'bad',
+        r.digestMatches ? 'The recorded readings are unaltered' : 'The recorded readings have been changed',
+        r.digestMatches ? 'Rebuilt from the file, they hash to the sealed digest.'
+                        : 'Rebuilt from the file, they no longer hash to the sealed digest.'));
+      list.appendChild(check(r.signatureValid ? 'ok' : 'bad',
+        r.signatureValid ? 'The signature is valid' : 'The signature is not valid',
+        'ECDSA P-256, checked against the public key named in the record.'));
+      if (r.file) {
+        list.appendChild(check('ok', 'The photo is the one that was sealed', r.file.name + ' matches the sealed SHA-256 exactly.'));
+      } else {
+        list.appendChild(check('na', 'Photo not checked', 'Add the original photo to compare it with the sealed SHA-256.'));
+      }
+      if (r.codeMatches === true) list.appendChild(check('ok', 'The code on the photo matches this record'));
+      if (r.codeMatches === false && outcome.records.length === 1) list.appendChild(check('bad', 'The code on the photo does not match this record'));
+      if (r.chainLink === 'linked') list.appendChild(check('ok', 'Follows the previous record in the chain'));
+      if (r.chainLink === 'broken') list.appendChild(check('bad', 'Does not follow the previous record in the chain'));
+      if (r.keyKind === 'secureEnclave') {
+        list.appendChild(check('ok', 'Signed by a hardware key', 'The key was created inside the phone\'s Secure Enclave and cannot be copied off it.'));
+      } else {
+        list.appendChild(check('warn', 'Signed by a software key on a development build',
+          'This seal carries no hardware backing and should not be treated as evidence.'));
+      }
+      card.appendChild(list);
+
+      var t = r.record.telemetry || {}, dl = node('dl', 'facts');
+      fact(dl, 'Captured', when(r.record.capturedAt));
+      fact(dl, 'Sealed', when(r.record.signedAt));
+      if (typeof t.horizontalAccuracyMeters === 'number' && t.horizontalAccuracyMeters >= 0) {
+        fact(dl, 'Position', t.latitude.toFixed(6) + ', ' + t.longitude.toFixed(6)
+          + '  (±' + t.horizontalAccuracyMeters.toFixed(1) + ' m'
+          + (t.locationAccuracyAuthorization === 'reduced' ? ', approximate location' : '') + ')');
+      } else {
+        fact(dl, 'Position', 'No valid position was recorded');
+      }
+      if (typeof t.trueHeadingDegrees === 'number') fact(dl, 'Heading', t.trueHeadingDegrees.toFixed(0) + '° true');
+      else if (typeof t.magneticHeadingDegrees === 'number') fact(dl, 'Heading', t.magneticHeadingDegrees.toFixed(0) + '° magnetic');
+      if (typeof t.verticalAccuracyMeters === 'number' && t.verticalAccuracyMeters >= 0) fact(dl, 'Altitude', t.altitudeMeters.toFixed(1) + ' m');
+      fact(dl, 'Address', t.resolvedAddress);
+      fact(dl, 'Device', t.deviceModel);
+      fact(dl, 'Position in chain', '#' + r.sequenceNumber);
+      fact(dl, 'Photo SHA-256', r.imageDigest);
+      card.appendChild(dl);
+      out.appendChild(card);
+    });
+
+    results.replaceChildren(out);
+  }
+
+  picker.addEventListener('change', function () { addFiles(picker.files); picker.value = ''; });
+  ['dragenter', 'dragover'].forEach(function (name) {
+    drop.addEventListener(name, function (e) { e.preventDefault(); drop.classList.add('over'); });
+  });
+  ['dragleave', 'drop'].forEach(function (name) {
+    drop.addEventListener(name, function (e) { e.preventDefault(); drop.classList.remove('over'); });
+  });
+  drop.addEventListener('drop', function (e) { if (e.dataTransfer && e.dataTransfer.files) addFiles(e.dataTransfer.files); });
+  // A photo dropped anywhere else on the page must not navigate the tab away to it.
+  window.addEventListener('dragover', function (e) { e.preventDefault(); });
+  window.addEventListener('drop', function (e) { e.preventDefault(); });
+  codeInput.addEventListener('input', function () { if (state.manifest) run(); });
+  el('reset').addEventListener('click', function () {
+    state = { manifest: null, manifestName: null, photos: [] };
+    results.replaceChildren(); listFiles();
+  });
+})();
+</script>
+</body>
+</html>
