@@ -29,6 +29,7 @@ a-christmas-carol/       App page for A Christmas Carol Pop-Up (standalone desig
 picstead/                App page for Picstead, iPhone photo backup to your own computer (standalone design)
   index.html             Served at /picstead/  (App Store support + marketing URL; setup guide, FAQ, open-source notice)
   privacy.html           Served at /picstead/privacy  (App Store privacy policy URL)
+  device-unreachable.html  Served at /picstead/device-unreachable  (help: Windows' USB import error, then Picstead)
   images/                App icon (512 px), iPhone screenshots (600 px wide)
 
 locrono/                 Pages for Locrono - GPS Field Camera (standalone design; no app page yet)

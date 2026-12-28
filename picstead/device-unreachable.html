@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>"The device is unreachable" when copying iPhone photos to Windows · Picstead</title>
+<meta name="description" content="How to fix Windows' &quot;The device is unreachable&quot; error when copying photos and videos from an iPhone over USB, and a wireless alternative.">
+<link rel="canonical" href="https://studiob.llc/picstead/device-unreachable">
+<meta property="og:title" content="&quot;The device is unreachable&quot; when copying iPhone photos to Windows">
+<meta property="og:description" content="The usual fix, step by step, and a wireless alternative.">
+<meta property="og:url" content="https://studiob.llc/picstead/device-unreachable">
+<meta property="og:image" content="https://studiob.llc/picstead/images/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
+<style>
+  :root { --bg: #05101c; --deep: #0A2C4A; --glow: #2F9FE0; --ink: #0E4C7E; --text: #eef5fb; --muted: #a9bfd3; --line: rgba(47, 159, 224, 0.28); }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: radial-gradient(120% 60% at 50% 0%, #0f3a60, var(--bg) 62%) fixed, var(--bg); color: var(--text); font: 17px/1.6 "Plus Jakarta Sans", system-ui, sans-serif; }
+  main { max-width: 1040px; margin: 0 auto; padding: 48px 16px 64px; }
+  header { text-align: center; }
+  header img.icon { width: 112px; height: 112px; border-radius: 25px; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55); }
+  h1 { margin: 18px 0 0; font: 800 clamp(44px, 8vw, 72px)/1.05 "Plus Jakarta Sans", sans-serif; letter-spacing: -0.02em; }
+  .sub { margin: 10px auto 0; max-width: 30ch; font-size: 21px; color: var(--muted); }
+  .cta { display: inline-block; margin-top: 22px; padding: 12px 26px; border-radius: 999px; background: var(--glow); color: #04121f; text-decoration: none; font-weight: 700; }
+  .cta[aria-disabled="true"] { opacity: 0.85; cursor: default; }
+  h2 { margin: 52px 0 8px; font: 700 26px/1.25 "Plus Jakarta Sans", sans-serif; }
+  h3 { margin: 24px 0 4px; font-size: 18px; }
+  ul, ol { padding-left: 1.3em; } li { margin: 5px 0; }
+  .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 16px; margin-top: 36px; }
+  .shots img { display: block; width: 100%; height: auto; border-radius: 22px; box-shadow: 0 0 0 1px var(--line), 0 14px 36px rgba(0, 0, 0, 0.5); }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 8px 32px; }
+  .note { color: var(--muted); }
+  .card { border: 1px solid var(--line); border-radius: 14px; padding: 4px 20px 12px; background: rgba(47, 159, 224, 0.06); }
+  dl { margin: 0; } dt { font-weight: 700; margin-top: 18px; } dd { margin: 4px 0 0; color: var(--muted); }
+  a { color: var(--glow); }
+  code { font-size: 0.92em; overflow-wrap: anywhere; }
+  footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; }
+</style>
+</head>
+<body>
+<main>
+  <p class="note"><a href="./">← Picstead</a></p>
+  <h2 style="margin-top:12px">“The device is unreachable” when copying iPhone photos to Windows</h2>
+  <p>You plug your iPhone into a Windows PC, open it in File Explorer or the Photos app, start copying your photos, and partway through Windows stops with <strong>“Error 0x80070141: The device is unreachable”</strong>. It usually happens with large folders or videos.</p>
+
+  <h3>Why it happens</h3>
+  <p class="note">By default, an iPhone converts its photos and videos to more widely compatible formats while it sends them over the cable. With many items, or a large video, the conversion can fall behind, and Windows gives up waiting for the phone.</p>
+
+  <h3>The usual fix: send the originals instead</h3>
+  <ol class="note">
+    <li>On the iPhone, open <strong>Settings → Apps → Photos</strong>. (On older versions of iOS it's <strong>Settings → Photos</strong>. Menu names can vary by iOS version.)</li>
+    <li>Scroll to the bottom. Under <strong>Transfer to Mac or PC</strong>, choose <strong>Keep Originals</strong> instead of Automatic.</li>
+    <li>Unplug the iPhone and plug it in again. Unlock it, and tap <strong>Trust</strong> if it asks.</li>
+    <li>Keep the iPhone unlocked while it copies, and copy a month or two at a time rather than everything at once.</li>
+    <li>If it still stops, try a different USB port on the PC itself (not a hub), or a different cable.</li>
+  </ol>
+  <p class="note">The copies will be HEIC photos and HEVC videos, as they are on the iPhone. If Windows can't open them, install Microsoft's HEIF and HEVC video extensions from the Microsoft Store.</p>
+
+  <div class="card">
+    <h3>Or skip the cable: back up over Wi-Fi with Picstead</h3>
+    <p class="note">Picstead copies the original photos and videos from your iPhone to a shared folder on your Windows PC, over your own Wi-Fi. There's no cable, nothing to install on the PC, and no cloud. Each file is checked on the PC before it counts as backed up, and a backup that's interrupted picks up where it stopped. <a href="./#setup">Setting up your PC</a> takes about two minutes.</p>
+  </div>
+
+  <footer>
+    <span>© 2026 Studio B LLC</span>
+    <span><a href="privacy">Privacy policy</a> · <a href="/terms-of-service">Terms</a> · <a href="/">Studio B</a></span>
+  </footer>
+</main>
+</body>
+</html>
